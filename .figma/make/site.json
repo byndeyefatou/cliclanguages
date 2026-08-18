@@ -1,0 +1,10 @@
+{
+  "description": "This platform offers professional language training and communication services, designed to reflect a credible and elegant corporate identity.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
