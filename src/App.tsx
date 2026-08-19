@@ -456,8 +456,20 @@ function Footer() {
           </p>
 
           <div className="social-list">
-            {['LinkedIn', 'Facebook', 'Instagram'].map((label) => (
-              <a key={label} href="#contact" aria-label={label} className="social-link">
+            {[
+              { label: 'LinkedIn', href: undefined },
+              { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61592223084033' },
+              { label: 'Instagram', href: 'https://www.instagram.com/cliclanguages/' },
+            ].map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                aria-disabled={!href}
+                className={`social-link ${!href ? 'social-link-disabled' : ''}`}
+                target={href ? '_blank' : undefined}
+                rel={href ? 'noreferrer' : undefined}
+              >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   {label === 'LinkedIn' && <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-6.5a1.5 1.5 0 0 0-3 0V21h-4v-7a6 6 0 0 1 6-6Z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>}
                   {label === 'Facebook' && <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2Z" />}
